@@ -1,15 +1,37 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #F5FBFF;
+  --secondary-bg: #EAF7FF;
+  --card-bg: #FFFFFF;
+  --elevated-surface: #EAF7FF;
   --foreground: #0F172A;
+  --muted-text: #475569;
   --primary: #78C6FF;
   --secondary: #9DD7FF;
   --accent: #BCE7FF;
   --soft-surface: #D6F0FF;
   --light-surface: #EAF7FF;
   --border: #D6F0FF;
-  --muted: #475569;
+  --card-border: #D6F0FF;
+}
+
+.dark {
+  --background: #081321;
+  --secondary-bg: #0D1B2A;
+  --card-bg: #12263A;
+  --elevated-surface: #19334B;
+  --foreground: #F5FBFF;
+  --muted-text: #A8BDCF;
+  --primary: #78C6FF;
+  --secondary: #9DD7FF;
+  --accent: #BCE7FF;
+  --soft-surface: #19334B;
+  --light-surface: #12263A;
+  --border: #29445B;
+  --card-border: #29445B;
 }
 
 @theme inline {
@@ -21,7 +43,7 @@
   --color-soft-surface: var(--soft-surface);
   --color-light-surface: var(--light-surface);
   --color-border: var(--border);
-  --color-muted: var(--muted);
+  --color-muted: var(--muted-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -38,6 +60,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Custom scrollbar */
@@ -45,7 +68,7 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #EAF7FF;
+  background: var(--secondary-bg);
 }
 ::-webkit-scrollbar-thumb {
   background: #78C6FF;
@@ -78,10 +101,31 @@ body {
   animation: blueSweep 7s ease-in-out infinite;
 }
 
+.dark .blue-sweep-text {
+  background: linear-gradient(
+    90deg,
+    #F5FBFF 0%,
+    #F5FBFF 30%,
+    #78C6FF 45%,
+    #9DD7FF 55%,
+    #F5FBFF 70%,
+    #F5FBFF 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Selection */
 ::selection {
   background: #BCE7FF;
   color: #0F172A;
+}
+
+.dark ::selection {
+  background: #19334B;
+  color: #78C6FF;
 }
 
 /* Focus styles */
@@ -106,7 +150,7 @@ img {
   .blue-sweep-text {
     background: none;
     -webkit-text-fill-color: initial;
-    color: #0F172A;
+    color: currentColor;
   }
   html {
     scroll-behavior: auto;

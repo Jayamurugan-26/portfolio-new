@@ -4,7 +4,7 @@
 export const profile = {
   name: "Jayamurugan Balaji",
   nickname: "JM",
-  
+  initials: "JM",
   role: "Aspiring Full Stack Developer",
   roleLabel: "Information Technology Student | Aspiring Full Stack Developer",
   college: "Knowledge Institute of Technology (KIOT)",

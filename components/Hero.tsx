@@ -36,53 +36,53 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center pt-16 bg-[#F5FBFF] overflow-hidden"
+      className="relative min-h-[92vh] flex items-center pt-20 sm:pt-24 pb-12 bg-[#F5FBFF] dark:bg-[#081321] overflow-hidden transition-colors duration-300"
     >
       {/* Background decorative soft blue glow elements */}
       <div
         aria-hidden="true"
-        className="absolute top-16 right-0 w-[28rem] h-[28rem] rounded-full bg-[#BCE7FF]/40 blur-3xl pointer-events-none"
+        className="absolute top-12 right-0 w-72 sm:w-[28rem] h-72 sm:h-[28rem] rounded-full bg-[#BCE7FF]/40 dark:bg-[#19334B]/30 blur-3xl pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute bottom-12 left-0 w-80 h-80 rounded-full bg-[#D6F0FF]/60 blur-3xl pointer-events-none"
+        className="absolute bottom-8 left-0 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-[#D6F0FF]/60 dark:bg-[#12263A]/40 blur-3xl pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-full bg-gradient-to-b from-transparent via-[#9DD7FF]/30 to-transparent pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-full bg-gradient-to-b from-transparent via-[#9DD7FF]/30 dark:via-[#29445B]/50 to-transparent pointer-events-none"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-16">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left column */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col gap-6"
+            className="flex flex-col gap-5 sm:gap-6 text-center sm:text-left"
           >
             {/* Availability badge */}
-            <motion.div variants={itemVariants}>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAF7FF] border border-[#BCE7FF] text-xs font-semibold text-[#0284C7] tracking-wide shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#78C6FF] animate-pulse shadow-[0_0_6px_#78C6FF]" />
-                {profile.availability}
-                <Sparkles size={12} className="text-[#0284C7]" />
+            <motion.div variants={itemVariants} className="flex justify-center sm:justify-start">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#EAF7FF] dark:bg-[#12263A] border border-[#BCE7FF] dark:border-[#29445B] text-xs font-semibold text-[#0284C7] dark:text-[#78C6FF] tracking-wide shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-[#78C6FF] animate-pulse shadow-[0_0_8px_#78C6FF]" />
+                <span className="truncate">{profile.availability}</span>
+                <Sparkles size={12} className="text-[#0284C7] dark:text-[#78C6FF] flex-shrink-0" />
               </span>
             </motion.div>
 
             {/* Role label */}
             <motion.p
               variants={itemVariants}
-              className="text-sm font-medium text-[#475569] tracking-wide"
+              className="text-xs sm:text-sm font-medium text-[#475569] dark:text-[#A8BDCF] tracking-wide"
             >
               {profile.roleLabel}
             </motion.p>
 
             {/* Main heading */}
-            <motion.div variants={itemVariants} className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] leading-tight tracking-tight">
+            <motion.div variants={itemVariants} className="space-y-1">
+              <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] dark:text-[#F5FBFF] leading-[1.15] tracking-tight">
                 I&apos;m{" "}
-                <span className="blue-sweep-text">
+                <span className="blue-sweep-text inline-block">
                   Jayamurugan Balaji.
                 </span>
               </h1>
@@ -90,9 +90,9 @@ export default function Hero() {
 
             {/* "I am Jai" branding */}
             <motion.div variants={itemVariants}>
-              <p className="text-lg font-medium text-[#475569]">
+              <p className="text-base sm:text-lg font-medium text-[#475569] dark:text-[#A8BDCF]">
                 Known as{" "}
-                <span className="font-semibold text-[#0F172A] border-b-2 border-[#78C6FF] pb-0.5">
+                <span className="font-semibold text-[#0F172A] dark:text-[#F5FBFF] border-b-2 border-[#78C6FF] pb-0.5">
                   I am Jai
                 </span>
               </p>
@@ -101,7 +101,7 @@ export default function Hero() {
             {/* Tagline */}
             <motion.p
               variants={itemVariants}
-              className="text-base text-[#334155] leading-relaxed max-w-lg"
+              className="text-sm sm:text-base text-[#334155] dark:text-[#A8BDCF] leading-relaxed max-w-lg mx-auto sm:mx-0"
             >
               {profile.tagline}
             </motion.p>
@@ -109,20 +109,20 @@ export default function Hero() {
             {/* Buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-wrap gap-3"
+              className="flex flex-col xs:flex-row gap-3 justify-center sm:justify-start"
             >
               <button
                 onClick={scrollToProjects}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#78C6FF] text-[#0F172A] text-sm font-semibold rounded-xl hover:bg-[#5bb3f5] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-[0_4px_16px_rgba(120,198,255,0.4)]"
+                className="w-full xs:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#78C6FF] text-[#0F172A] text-sm font-bold rounded-xl hover:bg-[#5bb3f5] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-[0_4px_16px_rgba(120,198,255,0.4)]"
               >
                 Explore Projects
               </button>
               <a
                 href={profile.resume}
                 download
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0F172A] text-sm font-semibold rounded-xl border border-[#BCE7FF] hover:border-[#78C6FF] hover:bg-[#EAF7FF] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-sm"
+                className="w-full xs:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-[#12263A] text-[#0F172A] dark:text-[#F5FBFF] text-sm font-semibold rounded-xl border border-[#BCE7FF] dark:border-[#29445B] hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:bg-[#EAF7FF] dark:hover:bg-[#19334B] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-xs"
               >
-                <Download size={15} className="text-[#0284C7]" />
+                <Download size={15} className="text-[#0284C7] dark:text-[#78C6FF]" />
                 Download Resume
               </a>
             </motion.div>
@@ -130,28 +130,36 @@ export default function Hero() {
             {/* Stats */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-1"
             >
               {profile.stats.map((stat, i) => (
-                <div key={i} className="text-center sm:text-left bg-white/60 border border-[#D6F0FF] p-3 rounded-xl shadow-xs">
-                  <div className="text-2xl font-bold text-[#0F172A]">
+                <div
+                  key={i}
+                  className="text-center sm:text-left bg-white/70 dark:bg-[#12263A]/70 border border-[#D6F0FF] dark:border-[#29445B] p-2.5 sm:p-3 rounded-xl shadow-xs"
+                >
+                  <div className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F5FBFF]">
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <div className="text-xs text-[#475569] mt-0.5 font-medium">{stat.label}</div>
+                  <div className="text-[11px] sm:text-xs text-[#475569] dark:text-[#A8BDCF] mt-0.5 font-medium truncate">
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </motion.div>
 
             {/* Social links */}
-            <motion.div variants={itemVariants} className="flex items-center gap-3">
-              <span className="text-xs text-[#64748B]">Find me on</span>
+            <motion.div
+              variants={itemVariants}
+              className="flex items-center justify-center sm:justify-start gap-3 pt-1"
+            >
+              <span className="text-xs text-[#64748B] dark:text-[#A8BDCF]">Find me on</span>
               <div className="flex gap-2">
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-[#D6F0FF] text-[#475569] hover:border-[#78C6FF] hover:text-[#0F172A] hover:bg-[#EAF7FF] transition-all duration-200"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center bg-white dark:bg-[#12263A] border border-[#D6F0FF] dark:border-[#29445B] text-[#475569] dark:text-[#A8BDCF] hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:text-[#0F172A] dark:hover:text-[#F5FBFF] hover:bg-[#EAF7FF] dark:hover:bg-[#19334B] transition-all duration-200"
                 >
                   <FiGithub size={16} />
                 </a>
@@ -160,14 +168,14 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-[#D6F0FF] text-[#475569] hover:border-[#78C6FF] hover:text-[#0284C7] hover:bg-[#EAF7FF] transition-all duration-200"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center bg-white dark:bg-[#12263A] border border-[#D6F0FF] dark:border-[#29445B] text-[#475569] dark:text-[#A8BDCF] hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:text-[#0284C7] dark:hover:text-[#78C6FF] hover:bg-[#EAF7FF] dark:hover:bg-[#19334B] transition-all duration-200"
                 >
                   <FiLinkedin size={16} />
                 </a>
                 <a
                   href={`mailto:${profile.email}`}
                   aria-label="Email"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center bg-white border border-[#D6F0FF] text-[#475569] hover:border-[#78C6FF] hover:text-[#0284C7] hover:bg-[#EAF7FF] transition-all duration-200"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center bg-white dark:bg-[#12263A] border border-[#D6F0FF] dark:border-[#29445B] text-[#475569] dark:text-[#A8BDCF] hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:text-[#0284C7] dark:hover:text-[#78C6FF] hover:bg-[#EAF7FF] dark:hover:bg-[#19334B] transition-all duration-200"
                 >
                   <FiMail size={16} />
                 </a>
@@ -191,12 +199,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+          className="mt-10 sm:mt-12 flex justify-center"
         >
           <button
             onClick={scrollToAbout}
             aria-label="Scroll to About section"
-            className="text-[#64748B] hover:text-[#0284C7] transition-colors duration-200"
+            className="text-[#64748B] dark:text-[#A8BDCF] hover:text-[#0284C7] dark:hover:text-[#78C6FF] transition-colors duration-200"
           >
             <motion.div
               animate={{ y: [0, 6, 0] }}

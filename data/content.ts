@@ -13,7 +13,7 @@ export const profile = {
   location: "Tamil Nadu, India",
   email: "jayamuruganbalaji@gmail.com",
   linkedin: "https://linkedin.com/in/jayamurugan-balaji",
-  github: "https://github.com/jayamuruganbalaji",
+  github: "https://github.com/Jayamurugan-26",
   resume: "/Jayamurugan_Balaji_Resume.pdf",
   availability: "Open to Internship Opportunities",
   tagline:

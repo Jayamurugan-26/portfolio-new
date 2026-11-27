@@ -29,7 +29,7 @@ export default function Projects() {
               More projects will be added as they are completed.
             </p>
             <a
-              href="https://github.com/jayamuruganbalaji"
+              href="https://github.com/Jayamurugan-26"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#EAF7FF] border border-[#BCE7FF] text-sm font-semibold text-[#0F172A] rounded-xl hover:border-[#78C6FF] hover:bg-[#D6F0FF] hover:shadow-xs transition-all duration-200"

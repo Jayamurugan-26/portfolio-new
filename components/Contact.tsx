@@ -141,7 +141,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-xs text-[#64748B]">GitHub</p>
-                    <p className="text-sm font-medium text-[#0F172A]">github.com/jayamuruganbalaji</p>
+                    <p className="text-sm font-medium text-[#0F172A]">github.com/Jayamurugan-26</p>
                   </div>
                 </a>
               </div>

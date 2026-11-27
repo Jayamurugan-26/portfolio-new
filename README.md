@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jayamurugan Balaji — Portfolio
+
+A personal developer portfolio built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion.
+
+## Project Structure
+
+```
+app/            → Next.js App Router pages & layouts
+components/     → React components
+  ui/           → Reusable UI primitives
+data/           → Central content file (edit your profile here)
+public/         → Static assets
+  images/       → Photos and OG image (add your photo here)
+  video/        → Intro video (add intro.mp4 here)
+  certificates/ → Certificate files
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customizing Your Profile
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `data/content.ts` to update:
+- Your personal info, bio, and stats
+- Technologies and skill categories
+- Journey / timeline entries
+- Project details
 
-## Learn More
+## Setting Up the Contact Form (EmailJS)
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a free account at [emailjs.com](https://www.emailjs.com)
+2. Copy `.env.local.example` to `.env.local`
+3. Fill in your Service ID, Template ID, and Public Key
+4. Uncomment the EmailJS block in `components/Contact.tsx`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding Your Photo & Video
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Profile photo:** Add to `public/images/profile.jpg` and update `About.tsx`
+- **Intro video:** Add `public/video/intro.mp4` and uncomment the `<video>` element in `components/ui/IntroVideo.tsx`
+- **Resume:** Add `public/Jayamurugan_Balaji_Resume.pdf`
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy to Vercel:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx vercel
+```
+
+Remember to add your environment variables in the Vercel dashboard.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion
+- **Icons:** Lucide React, React Icons
+- **Email:** EmailJS (configure separately)

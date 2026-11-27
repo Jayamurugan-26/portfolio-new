@@ -3,23 +3,23 @@
 
 export const profile = {
   name: "Jayamurugan Balaji",
-  nickname: "Jai",
-  initials: "JM",
+  nickname: "JM",
+  
   role: "Aspiring Full Stack Developer",
   roleLabel: "Information Technology Student | Aspiring Full Stack Developer",
   college: "Knowledge Institute of Technology (KIOT)",
   degree: "B.Tech Information Technology",
   batch: "2025–2029",
   location: "Tamil Nadu, India",
-  email: "jayamuruganbalaji@gmail.com",
-  linkedin: "https://linkedin.com/in/jayamurugan-balaji",
+  email: "jayamuruganbalaji26@gmail.com",
+  linkedin: "www.linkedin.com/in/jayamurugan-balaji",
   github: "https://github.com/Jayamurugan-26",
   resume: "/Jayamurugan_Balaji_Resume.pdf",
   availability: "Open to Internship Opportunities",
   tagline:
     "I build practical, user-focused web applications using modern technologies. Passionate about clean code, continuous learning, and turning ideas into reality.",
   bio: [
-    "I am a first-year B.Tech Information Technology student at Knowledge Institute of Technology, driven by a genuine curiosity for how the web works. I spend my time learning full-stack development—writing clean frontend interfaces with React and Next.js, while exploring backend systems with Node.js and Express.",
+    "I am a second-year B.Tech Information Technology student at Knowledge Institute of Technology, driven by a genuine curiosity for how the web works. I spend my time learning full-stack development—writing clean frontend interfaces with React and Next.js, while exploring backend systems with Node.js and Express.",
     "I enjoy solving real-world problems through code and believe in building projects that are practical and meaningful. Whether it is an AI-assisted tool or an IoT device, I approach every project with the goal of learning something valuable along the way.",
   ],
   stats: [
@@ -32,15 +32,17 @@ export const profile = {
 
 export const technologies = [
   { name: "React", category: "frontend" },
+  { name: "C", category: "General-purpose" },
+  { name: "C++", category: "General-purpose" },
+  { name: "Python", category: "General-purpose" },
   { name: "Next.js", category: "frontend" },
-  { name: "JavaScript", category: "language" },
-  { name: "TypeScript", category: "language" },
   { name: "HTML", category: "frontend" },
   { name: "CSS", category: "frontend" },
   { name: "Tailwind CSS", category: "frontend" },
   { name: "Node.js", category: "backend" },
   { name: "Express.js", category: "backend" },
   { name: "MongoDB", category: "database" },
+  { name: "MySQL", category: "database" },
   { name: "Git", category: "tools" },
   { name: "GitHub", category: "tools" },
 ];
@@ -54,13 +56,17 @@ export const skillCategories = [
     label: "Backend",
     items: ["Node.js", "Express.js", "REST APIs"],
   },
+    {
+    label: "General-Purpose Programming",
+    items: ["C", "C++", "Python"],
+  },
   {
     label: "Database",
-    items: ["MongoDB", "Mongoose"],
+    items: ["MongoDB", "MySQL"],
   },
   {
     label: "Tools & Others",
-    items: ["Git", "GitHub", "VS Code", "Vite", "Arduino IDE"],
+    items: ["Git", "GitHub", "VS Code", "Vite", "Arduino IDE", "Matplotlib"],
   },
 ];
 
@@ -82,7 +88,7 @@ export const journey = [
     title: "Web Development Intern",
     organization: "Thiranex",
     location: "Remote",
-    period: "2025",
+    period: "10 Jun 2026 to 09 Jul 2026",
     description:
       "Completed a web development internship where I worked on building and improving web interfaces. Gained hands-on experience with modern frontend tools and development workflows.",
     link: null,
@@ -93,7 +99,7 @@ export const journey = [
     title: "ResumeAI — AI Resume Builder",
     organization: "Personal Project",
     location: "Full Stack",
-    period: "2025",
+    period: "2026",
     description:
       "Developed an AI-assisted resume builder with user authentication and resume creation workflow using the MERN stack with React and Vite.",
     link: null,
@@ -104,7 +110,7 @@ export const journey = [
     title: "HomeHive — Smart Home Service Platform",
     organization: "Personal Project",
     location: "Full Stack",
-    period: "2025",
+    period: "2026",
     description:
       "Built a smart home-service booking and maintenance management platform featuring provider matching, booking management, and a Digital Home Service Passport concept.",
     link: null,
@@ -115,7 +121,7 @@ export const journey = [
     title: "Automatic Pet Feeder (IoT)",
     organization: "Personal Project",
     location: "IoT / Hardware",
-    period: "2025",
+    period: "2026",
     description:
       "Designed and assembled an IoT-based automatic pet feeding system using ESP32, RTC module, servo motor, and HX711 load cell for accurate portion control.",
     link: null,

@@ -79,7 +79,7 @@ export default function Hero() {
             </motion.p>
 
             {/* Main heading */}
-            <motion.div variants={itemVariants} className="space-y-1">
+            <motion.div variants={itemVariants}>
               <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0F172A] dark:text-[#F5FBFF] leading-[1.15] tracking-tight">
                 I&apos;m{" "}
                 <span className="blue-sweep-text inline-block">
@@ -88,56 +88,46 @@ export default function Hero() {
               </h1>
             </motion.div>
 
-            {/* "I am Jai" branding */}
-            <motion.div variants={itemVariants}>
-              <p className="text-base sm:text-lg font-medium text-[#475569] dark:text-[#A8BDCF]">
-                Known as{" "}
-                <span className="font-semibold text-[#0F172A] dark:text-[#F5FBFF] border-b-2 border-[#78C6FF] pb-0.5">
-                  I am Jai
-                </span>
-              </p>
-            </motion.div>
-
             {/* Tagline */}
             <motion.p
               variants={itemVariants}
-              className="text-sm sm:text-base text-[#334155] dark:text-[#A8BDCF] leading-relaxed max-w-lg mx-auto sm:mx-0"
+              className="text-sm sm:text-base text-[#334155] dark:text-[#A8BDCF] leading-relaxed max-w-lg mx-auto sm:mx-0 pt-1"
             >
               {profile.tagline}
             </motion.p>
 
-            {/* Buttons */}
+            {/* Compact Horizontal Buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-col xs:flex-row gap-3 justify-center sm:justify-start"
+              className="flex flex-row flex-wrap sm:flex-nowrap gap-2.5 sm:gap-3 justify-center sm:justify-start pt-1"
             >
               <button
                 onClick={scrollToProjects}
-                className="w-full xs:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#78C6FF] text-[#0F172A] text-sm font-bold rounded-xl hover:bg-[#5bb3f5] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-[0_4px_16px_rgba(120,198,255,0.4)]"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-5 sm:py-2.5 h-10 sm:h-11 bg-[#78C6FF] text-[#0F172A] text-xs sm:text-sm font-bold rounded-xl hover:bg-[#5bb3f5] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-[0_4px_14px_rgba(120,198,255,0.35)] hover:shadow-[0_6px_20px_rgba(120,198,255,0.45)] whitespace-nowrap"
               >
                 Explore Projects
               </button>
               <a
                 href={profile.resume}
                 download
-                className="w-full xs:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-[#12263A] text-[#0F172A] dark:text-[#F5FBFF] text-sm font-semibold rounded-xl border border-[#BCE7FF] dark:border-[#29445B] hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:bg-[#EAF7FF] dark:hover:bg-[#19334B] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-xs"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-5 sm:py-2.5 h-10 sm:h-11 bg-white dark:bg-[#12263A] text-[#0F172A] dark:text-[#F5FBFF] text-xs sm:text-sm font-semibold rounded-xl border border-[#BCE7FF] dark:border-[#29445B] hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:bg-[#EAF7FF] dark:hover:bg-[#19334B] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-xs whitespace-nowrap"
               >
-                <Download size={15} className="text-[#0284C7] dark:text-[#78C6FF]" />
+                <Download size={14} className="text-[#0284C7] dark:text-[#78C6FF]" />
                 Download Resume
               </a>
             </motion.div>
 
-            {/* Stats */}
+            {/* Interactive Stats Cards */}
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-1"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-2"
             >
               {profile.stats.map((stat, i) => (
                 <div
                   key={i}
-                  className="text-center sm:text-left bg-white/70 dark:bg-[#12263A]/70 border border-[#D6F0FF] dark:border-[#29445B] p-2.5 sm:p-3 rounded-xl shadow-xs"
+                  className="group text-center sm:text-left bg-white/75 dark:bg-[#12263A]/70 border border-[#D6F0FF] dark:border-[#29445B] p-2.5 sm:p-3 rounded-xl shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:bg-white dark:hover:bg-[#19334B] hover:shadow-[0_8px_20px_rgba(120,198,255,0.22)] dark:hover:shadow-[0_8px_24px_rgba(120,198,255,0.15)] active:scale-[0.98] active:-translate-y-0.5 cursor-default"
                 >
-                  <div className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F5FBFF]">
+                  <div className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F5FBFF] transition-colors duration-300 group-hover:text-[#0284C7] dark:group-hover:text-[#78C6FF]">
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </div>
                   <div className="text-[11px] sm:text-xs text-[#475569] dark:text-[#A8BDCF] mt-0.5 font-medium truncate">

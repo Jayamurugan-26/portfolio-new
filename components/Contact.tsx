@@ -84,9 +84,12 @@ export default function Contact() {
           serviceId,
           templateId,
           {
+            name: form.name,
             from_name: form.name,
+            email: form.email,
             from_email: form.email,
             reply_to: form.email,
+            title: form.subject,
             subject: form.subject,
             message: form.message,
             to_name: profile.name,

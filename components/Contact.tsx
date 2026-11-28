@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Mail, Download, Send, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
+import emailjs from "@emailjs/browser";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/content";
@@ -30,6 +31,7 @@ export default function Contact() {
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [status, setStatus] = useState<FormState>("idle");
+  const [successMode, setSuccessMode] = useState<"emailjs" | "mailto">("emailjs");
   const formRef = useRef<HTMLFormElement>(null);
 
   const validate = (): boolean => {
@@ -43,8 +45,8 @@ export default function Contact() {
     if (!form.subject.trim()) newErrors.subject = "Subject is required.";
     if (!form.message.trim()) {
       newErrors.message = "Message is required.";
-    } else if (form.message.trim().length < 20) {
-      newErrors.message = "Message should be at least 20 characters.";
+    } else if (form.message.trim().length < 10) {
+      newErrors.message = "Message should be at least 10 characters.";
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -63,14 +65,54 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    if (form._honeypot) return;
+    if (form._honeypot) return; // Silent reject for spam bots
 
     setStatus("loading");
 
-    // Placeholder until EmailJS is configured:
-    await new Promise((r) => setTimeout(r, 1200));
-    setStatus("success");
-    setForm(initialForm);
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim();
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim();
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim();
+
+    if (
+      serviceId &&
+      templateId &&
+      publicKey &&
+      !serviceId.includes("your_service")
+    ) {
+      try {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: form.name,
+            from_email: form.email,
+            reply_to: form.email,
+            subject: form.subject,
+            message: form.message,
+            to_name: profile.name,
+          },
+          publicKey
+        );
+        setSuccessMode("emailjs");
+        setStatus("success");
+        setForm(initialForm);
+      } catch (error) {
+        console.error("EmailJS sending error:", error);
+        setStatus("error");
+      }
+    } else {
+      // Direct email client fallback if EmailJS keys are not yet configured in .env.local
+      const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
+        form.subject
+      )}&body=${encodeURIComponent(
+        `Hi Jayamurugan,\n\nName: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+      )}`;
+      
+      window.open(mailtoUrl, "_blank");
+      setSuccessMode("mailto");
+      setStatus("success");
+      setForm(initialForm);
+    }
   };
 
   return (
@@ -93,7 +135,7 @@ export default function Contact() {
                   Let&apos;s Connect
                 </h3>
                 <p className="text-[#475569] dark:text-[#A8BDCF] leading-relaxed text-xs sm:text-sm">
-                  I&apos;m a first-year IT student actively looking for internship opportunities,
+                  I&apos;m an IT student actively looking for internship opportunities,
                   open-source collaboration, or just a good conversation about tech. Feel free to
                   reach out — I respond to every genuine message.
                 </p>
@@ -115,7 +157,7 @@ export default function Contact() {
                 </a>
 
                 <a
-                  href={profile.linkedin}
+                  href={profile.linkedin.startsWith("http") ? profile.linkedin : `https://${profile.linkedin}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 bg-white dark:bg-[#12263A] border border-[#D6F0FF] dark:border-[#29445B] rounded-xl hover:border-[#78C6FF] dark:hover:border-[#78C6FF] hover:bg-[#EAF7FF]/50 dark:hover:bg-[#19334B]/60 transition-all duration-200 group shadow-xs"
@@ -125,7 +167,7 @@ export default function Contact() {
                   </div>
                   <div className="truncate">
                     <p className="text-[11px] sm:text-xs text-[#64748B] dark:text-[#A8BDCF]">LinkedIn</p>
-                    <p className="text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-[#F5FBFF] truncate">linkedin.com/in/jayamurugan-balaji</p>
+                    <p className="text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-[#F5FBFF] truncate">{profile.linkedin}</p>
                   </div>
                 </a>
 
@@ -183,23 +225,27 @@ export default function Contact() {
                     <CheckCircle size={26} className="text-[#0284C7] dark:text-[#78C6FF]" />
                   </div>
                   <div>
-                    <p className="font-bold text-[#0F172A] dark:text-[#F5FBFF]">Message noted!</p>
+                    <p className="font-bold text-[#0F172A] dark:text-[#F5FBFF] text-base">
+                      {successMode === "emailjs"
+                        ? "Message Delivered Successfully!"
+                        : "Email Client Opened!"}
+                    </p>
                     <p className="text-xs sm:text-sm text-[#475569] dark:text-[#A8BDCF] mt-1 max-w-sm">
-                      I&apos;ll get back to you soon. Meanwhile, please note that the contact form
-                      requires EmailJS configuration to send real emails — configure it in
-                      .env.local.
+                      {successMode === "emailjs"
+                        ? `Thank you for reaching out! Your message was sent directly to ${profile.email}. I'll get back to you soon.`
+                        : `Your email draft has been generated for ${profile.email}. Just hit send in your email app!`}
                     </p>
                   </div>
                   <button
                     onClick={() => setStatus("idle")}
-                    className="text-xs text-[#0284C7] dark:text-[#78C6FF] underline font-semibold"
+                    className="text-xs text-[#0284C7] dark:text-[#78C6FF] underline font-semibold mt-2"
                   >
                     Send another message
                   </button>
                 </motion.div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-4">
-                  {/* Honeypot */}
+                  {/* Honeypot spam protection */}
                   <input
                     type="text"
                     name="_honeypot"
@@ -297,7 +343,7 @@ export default function Contact() {
                     <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-xl text-xs text-red-600 dark:text-red-400">
                       <AlertCircle size={14} className="flex-shrink-0" />
                       <span>
-                        Something went wrong. Please try emailing directly at{" "}
+                        Failed to send message. Please try emailing directly at{" "}
                         <a href={`mailto:${profile.email}`} className="underline font-semibold">
                           {profile.email}
                         </a>
@@ -313,7 +359,7 @@ export default function Contact() {
                     {status === "loading" ? (
                       <>
                         <Loader size={16} className="animate-spin" />
-                        Sending...
+                        Sending Message...
                       </>
                     ) : (
                       <>
@@ -323,9 +369,10 @@ export default function Contact() {
                     )}
                   </button>
 
-                  <p className="text-[11px] sm:text-xs text-[#64748B] dark:text-[#A8BDCF] text-center">
-                    ⚠️ To activate real email sending, configure EmailJS in .env.local
-                  </p>
+                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#64748B] dark:text-[#A8BDCF] text-center pt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#78C6FF]" />
+                    <span>Direct delivery to {profile.email} with spam protection</span>
+                  </div>
                 </form>
               )}
             </div>
